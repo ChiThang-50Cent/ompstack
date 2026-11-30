@@ -19,6 +19,8 @@ See [`CHANGELOG.md`](CHANGELOG.md) for plugin release changes.
 omp plugin install github:ChiThang-50Cent/ompstack
 ```
 
+This package is distributed only through GitHub, not npm; the `ompstack` package on npm is an old, unmaintained release. To pin a release, append its tag, as in `github:ChiThang-50Cent/ompstack#v0.5.0`.
+
 Git installs are user-scoped: every project sees the skills, agents, and rule. To load the package for one project only, clone it and list the clone in that project's `.omp/config.yml`:
 
 ```yaml

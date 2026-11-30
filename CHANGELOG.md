@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Distribute through GitHub only. `package.json` is now `private`, so it cannot be published to npm by mistake. The `ompstack` package on npm stays at the unmaintained 0.2.1.
+
 ## 0.5.0
 
 ### Changed

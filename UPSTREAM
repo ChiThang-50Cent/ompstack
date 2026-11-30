@@ -4,4 +4,6 @@ Review upstream changes manually and record selective ports below. Keep local OM
 
 Sync to 0.15.49 (from 0.15.30 @ 8b3326d99fd4b993cb33a24dad8af03175c642c5): every shipped upstream skill under skills/ (all but pstack-omp and advisor) and agents/comment-sicko.md now match 4d5593e. Added skills/in-your-own-words, which interrogate now requires. Upstream removed playbooks/orchestrate.md, the orch and check-plan helpers, and the how, why, architect, and interrogate reference prompts; they are gone here too. skills/poteto-mode/scripts/bun.lock stays untracked.
 
+Selective port at 4d5593e: added skills/blast-radius, skills/correct, skills/create-verification-skill (with references/feature-map-example), and skills/maintain-verification-skill, unchanged.
+
 Advisor workflow: adapted from cursor/plugins advisor at 93b00b89ef425a9c1bac0d0b317dfc49c930ac99. Local paths: skills/advisor/SKILL.md, agents/advisor-role.md, agents/advisor-slow.md, agents/advisor-task.md. Cursor hooks and state are not ported.

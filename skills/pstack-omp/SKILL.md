@@ -67,7 +67,7 @@ A `/setup-pstack` budget is the thinking suffix on the `task` and `slow` values:
 | --- | --- | --- |
 | `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb` | `poteto-agent` | `@task` |
 | `judgment and prose` | `poteto-judgment` | `@slow` |
-| `swarm workers`, trivial mechanical edits, verification spawns (poteto-mode: "Verification always runs on the `swarm workers` model"), and agents that only dispatch, poll, or pack results | `pstack-worker`, never the default `task` agent | `@task` |
+| `swarm workers`, trivial mechanical edits, verification spawns (poteto-mode: "Verification always runs on the `swarm workers` model"), agents that only dispatch, poll, or pack results, and `maintain-verification-skill`'s read-only source readers | `pstack-worker`, never the default `task` agent | `@task` |
 | The `how` skill's one explainer spawn | `pstack-judge` | `@slow` |
 | `arena runners`, `interrogate reviewers` | `pstack-panel-a`, `pstack-panel-b` | `@slow`, `@task` |
 | `arena cross-judge pool`, and any spawn the skill puts on "another vendor's model", such as show-me-your-work's reviewer | `pstack-panel-a` or `pstack-panel-b` | Same |
@@ -110,4 +110,4 @@ This port ships only the pstack skills OMP lacks. When a pstack file names one o
 | `principle-never-block-on-the-human` | OMP's rule to default to informed action on reversible work, bounded by Policy 4. |
 | `principle-guard-the-context-window` | OMP's delegation and read-range rules: route bulk work to subagents, read ranges, pass large payloads as `local://` files. Never set turn budgets (Policy 5). |
 | `ketchup`, `bro` | A plain OMP-style reply: what changed, the evidence, and every item waiting on the human. |
-| `blast-radius`, `recall`, `correct`, `sharpen`, `teach`, `statechart`, `automate-me`, `reflect`, `reframe`, `ketchup-video`, `poteto-help`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `setup-pstack`, `make-bot-ui` | Not shipped; no poteto-mode playbook depends on them. If the user asks for one by name, say it is not part of this port. |
+| `recall`, `sharpen`, `teach`, `statechart`, `automate-me`, `reflect`, `reframe`, `ketchup-video`, `poteto-help`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `setup-pstack`, `make-bot-ui` | Not shipped; no poteto-mode playbook depends on them. If the user asks for one by name, say it is not part of this port. |

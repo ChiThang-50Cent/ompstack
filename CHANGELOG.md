@@ -11,6 +11,7 @@
 ### Added
 
 - Ship `in-your-own-words`, which `interrogate` now uses to state the intent.
+- Ship `blast-radius`, `correct`, `create-verification-skill`, and `maintain-verification-skill` from pstack 0.15.49. A generated `verify-<app>` skill goes in the project's `.omp/skills/`, and `maintain-verification-skill`'s source readers run as `pstack-worker`.
 - Add `bun run upstream-report <checkout> [ref]` for maintainers. It lists upstream changes since the `UPSTREAM` baseline without writing anything.
 
 ### Removed

@@ -7,6 +7,7 @@
 - Sync every shipped pstack skill and `comment-sicko` to pstack 0.15.49. Upstream shortened `how`, `why`, `architect`, `interrogate`, `technical-writing`, `unslop`, and most principles, and rewrote the `babysit`, `multi-phase-plan`, `opening-a-pr`, and `autopilot-stack` playbooks. `how` now runs one explainer, `why` reads the record without subagents, and `architect` hands large designs to `arena`.
 - Map 0.15.49's new Cursor concepts in the adapter: the `worker.md` kickoff line, Cursor Projects, `/setup-pstack` budgets as `modelRoles` thinking suffixes, two-seat panels for the three default runners, and other-vendor reviewers as panel seats.
 - Narrow agent roles to 0.15.49's role lines: `poteto-judgment` covers judgment and prose, `pstack-worker` covers swarm workers, verification, and trivial edits, and `pstack-judge` is the `how` explainer.
+- Tell the adapter how to give parallel workers their own worktrees when OMP task isolation is off, since `isolated: true` exists only while `task.isolation.enabled` is on.
 
 ### Added
 

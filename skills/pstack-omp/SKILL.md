@@ -57,6 +57,8 @@ The user set these. They override any pstack text that conflicts.
 | `model` | Omit for ordinary pstack workers. OMP picks their model from the agent name. Only the historical `seance` agent accepts a task-level model override. See Models. |
 | Reasoning level and fast or standard speed | Omit. The role's model value carries its effort, such as `:high`. |
 
+The task schema offers `isolated` only while the user's `task.isolation.enabled` setting is on, and never in plan mode. When it is absent, give each writing or verifying worker its own worktree yourself: `git worktree add <tmp path> HEAD`, then `git diff HEAD | git -C <tmp path> apply` and a copy of the needed untracked files when the step copies uncommitted changes. Name that path in the brief, integrate its changes yourself, and remove the worktree afterward. Tell the user once that the README's `task.isolation` setting removes this step.
+
 ## Models
 
 pstack role lines map onto OMP's built-in model roles: code roles and `swarm workers` use `@task`, and `judgment and prose` uses `@slow`. The user assigns models to those roles under `modelRoles` in `~/.omp/agent/config.yml`. The `pstack-models.mdc` rule and the `setup-pstack` skill do not exist here. Never run `setup-pstack`, and never read or write `pstack-models.mdc`. Where a skill says to use a role line's value or its default slug, spawn that line's agent. The skills' `inherit-parent` and `auto` values, rejected-slug fallbacks, Fable exception, and `-fast` slugs do not apply.

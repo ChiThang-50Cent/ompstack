@@ -19,6 +19,7 @@ const SKILL_REFS = [
   /\/skill:([a-z0-9-]+)(?![\w<-])/g,
   /`\/([a-z][a-z0-9-]*)`/g,
 ];
+const PRINCIPLE_REF = /the \*\*([a-z0-9-]+)\*\* principle skill/g;
 const SKILL_PATH = /skill:\/\/([a-z0-9-]+)\/([\w./-]*\w)/g;
 const BUNDLED_PATH = /(?<![\w/.-])((?:playbooks|references)\/[\w-]+\.(?:md|tsv))\b/g;
 const LINK = /\]\(<?([^)\s#>]+)[^)]*\)/g;
@@ -127,9 +128,9 @@ for (const name of agents) {
 }
 for (const path of markdownFiles("rules")) requireText(path, frontmatter(path), "description");
 
-const indexed = [...section(POTETO, "Playbooks").matchAll(/^- \*\*(.+?)\.\*\*(.*)$/gm)].map(
-  ({ 1: title, 2: rest }) => rest.match(/File: `playbooks\/([\w-]+)\.md`/)?.[1] ?? kebab(title),
-);
+// The index is the section's last line: "Investigation, Bug fix, ..., Opening a PR."
+const indexLine = section(POTETO, "Playbooks").trim().split("\n").at(-1) ?? "";
+const indexed = indexLine.replace(/\.$/, "").split(", ").map(kebab);
 for (const name of indexed) {
   if (!playbooks.includes(name)) fail(POTETO, `indexes playbook "${name}", but playbooks/${name}.md does not exist`);
 }
@@ -153,6 +154,11 @@ for (const path of files) {
   for (const pattern of SKILL_REFS) {
     for (const { 1: name } of text.matchAll(pattern)) {
       if (!knownSkills.has(name)) fail(path, `names skill "${name}", which is neither shipped nor mapped in the adapter`);
+    }
+  }
+  for (const { 1: name } of text.matchAll(PRINCIPLE_REF)) {
+    if (!knownSkills.has(`principle-${name}`)) {
+      fail(path, `names principle skill "${name}", but principle-${name} is neither shipped nor mapped in the adapter`);
     }
   }
   for (const { 1: name, 2: rest } of text.matchAll(SKILL_PATH)) {

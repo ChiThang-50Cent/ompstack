@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Sync every shipped pstack skill and `comment-sicko` to pstack 0.15.49. Upstream shortened `how`, `why`, `architect`, `interrogate`, `technical-writing`, `unslop`, and most principles, and rewrote the `babysit`, `multi-phase-plan`, `opening-a-pr`, and `autopilot-stack` playbooks. `how` now runs one explainer, `why` reads the record without subagents, and `architect` hands large designs to `arena`.
+- Map 0.15.49's new Cursor concepts in the adapter: the `worker.md` kickoff line, Cursor Projects, `/setup-pstack` budgets as `modelRoles` thinking suffixes, two-seat panels for the three default runners, and other-vendor reviewers as panel seats.
+- Narrow agent roles to 0.15.49's role lines: `poteto-judgment` covers judgment and prose, `pstack-worker` covers swarm workers, verification, and trivial edits, and `pstack-judge` is the `how` explainer.
+
+### Added
+
+- Ship `in-your-own-words`, which `interrogate` now uses to state the intent.
+- Add `bun run upstream-report <checkout> [ref]` for maintainers. It lists upstream changes since the `UPSTREAM` baseline without writing anything.
+
+### Removed
+
+- Remove the `orchestrate` playbook and the `orch` and `check-plan` helpers, which upstream deleted.
+
 ## 0.3.1
 
 ### Fixed

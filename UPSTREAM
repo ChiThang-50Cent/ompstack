@@ -1,5 +1,7 @@
-Source baseline: cursor/plugins pstack 0.15.30 @ 8b3326d99fd4b993cb33a24dad8af03175c642c5
+Source baseline: cursor/plugins pstack 0.15.49 @ 4d5593ed7f5d978ab643800443aad3d8c131d289
 This records the imported pstack baseline, not an exact revision of every file in this package.
 Review upstream changes manually and record selective ports below. Keep local OMP skills separate.
+
+Sync to 0.15.49 (from 0.15.30 @ 8b3326d99fd4b993cb33a24dad8af03175c642c5): every shipped upstream skill under skills/ (all but pstack-omp and advisor) and agents/comment-sicko.md now match 4d5593e. Added skills/in-your-own-words, which interrogate now requires. Upstream removed playbooks/orchestrate.md, the orch and check-plan helpers, and the how, why, architect, and interrogate reference prompts; they are gone here too. skills/poteto-mode/scripts/bun.lock stays untracked.
 
 Advisor workflow: adapted from cursor/plugins advisor at 93b00b89ef425a9c1bac0d0b317dfc49c930ac99. Local paths: skills/advisor/SKILL.md, agents/advisor-role.md, agents/advisor-slow.md, agents/advisor-task.md. Cursor hooks and state are not ported.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+### Fixed
+
+- Quote the `pstack-panel-a` and `pstack-panel-b` descriptions so their frontmatter parses as strict YAML. OMP had loaded them only by repairing the unquoted `: `.
+
+### Added
+
+- Add `bun run check` for maintainers. It checks that shipped skills, agents, and rules have strict-YAML frontmatter, and that skill, playbook, agent, and bundled-file references in the forms pstack uses (`the **name** skill`, `skill://`, `/skill:`, `` `/name` ``, `subagent_type`, relative links, `playbooks/` and `references/` paths, and poteto-mode's Playbooks and Principles indexes) resolve to this package or to a row in the adapter's mapping tables.
+
 ## 0.3.0
 
 ### Added

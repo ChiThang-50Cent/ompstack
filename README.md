@@ -76,7 +76,7 @@ For each update:
 2. Choose which changes to port. Record omitted skills in the adapter's "Skills not shipped" table.
 3. Preserve local `pstack-omp`, agent profiles, and rules. Map new Cursor tools or roles in the adapter.
 4. Record the source revision and affected paths in `UPSTREAM`. Keep the imported baseline when applying a selective port.
-5. Review the resulting diff and verify affected workflows in a fresh `omp -e .` session before committing.
+5. Run `bun run check`. It fails when frontmatter is not strict YAML, or when a skill, playbook, agent, or bundled file referenced in the forms pstack uses is neither shipped nor mapped in the adapter; other wording is not detected. Then review the resulting diff and verify affected workflows in a fresh `omp -e .` session before committing.
 
 Retain `LICENSE.pstack` and any attribution required by the material you port.
 

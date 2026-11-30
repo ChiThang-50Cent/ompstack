@@ -1,6 +1,6 @@
 ---
 name: pstack-panel-a
-description: pstack panel seat A: arena runner, architect runner, interrogate Reviewer A, or arena cross-judge. Spawn only where a pstack skill names this role.
+description: "pstack panel seat A: arena runner, architect runner, interrogate Reviewer A, or arena cross-judge. Spawn only where a pstack skill names this role."
 model: "@slow"
 ---
 
